@@ -67,6 +67,36 @@ class InputTest extends TestCase
         $this->assertFalse($input->isChecked());
     }
 
+    public function testCheckboxGetValueReflectsCheckedState()
+    {
+        $input = new Input\Checkbox('my_checkbox', 'Red');
+        $this->assertNull($input->getValue());
+
+        $input->setValue('Red');
+        $this->assertEquals('Red', $input->getValue());
+
+        $input->setValue('Green');
+        $this->assertNull($input->getValue());
+
+        $input->setValue('Red');
+        $input->resetValue();
+        $this->assertNull($input->getValue());
+        $this->assertEquals('Red', $input->getAttribute('value'));
+    }
+
+    public function testRequiredUncheckedCheckboxFailsValidation()
+    {
+        $unchecked = new Input\Checkbox('my_checkbox', '1');
+        $unchecked->setRequired(true);
+        $this->assertFalse($unchecked->validate());
+        $this->assertContains('This field is required.', $unchecked->getErrors());
+
+        $checked = new Input\Checkbox('my_checkbox', '1');
+        $checked->setRequired(true);
+        $checked->setValue('1');
+        $this->assertTrue($checked->validate());
+    }
+
     public function testDatalist()
     {
         $input = new Input\Datalist('my_datalist', [
@@ -215,6 +245,36 @@ class InputTest extends TestCase
         $input->resetValue();
         $this->assertInstanceOf('Pop\Form\Element\Input\Radio', $input);
         $this->assertFalse($input->isChecked());
+    }
+
+    public function testRadioGetValueReflectsCheckedState()
+    {
+        $input = new Input\Radio('my_radio', 'Red');
+        $this->assertNull($input->getValue());
+
+        $input->setValue('Red');
+        $this->assertEquals('Red', $input->getValue());
+
+        $input->setValue('Green');
+        $this->assertNull($input->getValue());
+
+        $input->setValue('Red');
+        $input->resetValue();
+        $this->assertNull($input->getValue());
+        $this->assertEquals('Red', $input->getAttribute('value'));
+    }
+
+    public function testRequiredUncheckedRadioFailsValidation()
+    {
+        $unchecked = new Input\Radio('my_radio', 'a');
+        $unchecked->setRequired(true);
+        $this->assertFalse($unchecked->validate());
+        $this->assertContains('This field is required.', $unchecked->getErrors());
+
+        $checked = new Input\Radio('my_radio', 'a');
+        $checked->setRequired(true);
+        $checked->setValue('a');
+        $this->assertTrue($checked->validate());
     }
 
     public function testRange()

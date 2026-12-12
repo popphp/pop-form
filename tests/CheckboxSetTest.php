@@ -31,6 +31,24 @@ class CheckboxSetTest extends TestCase
 
 
 
+    public function testSetValueChecksMatchingCheckboxes()
+    {
+        $checkbox = new CheckboxSet('my_checkbox', [
+            'Red' => 'Red', 'White' => 'White', 'Blue' => 'Blue'
+        ]);
+        $checkbox->setValue(['Red', 'Blue']);
+        $html = $checkbox->render();
+        $this->assertMatchesRegularExpression('/value="Red"[^>]*checked="checked"/', $html);
+        $this->assertDoesNotMatchRegularExpression('/value="White"[^>]*checked="checked"/', $html);
+        $this->assertMatchesRegularExpression('/value="Blue"[^>]*checked="checked"/', $html);
+
+        $checkbox->setValue(['White']);
+        $html = $checkbox->render();
+        $this->assertDoesNotMatchRegularExpression('/value="Red"[^>]*checked="checked"/', $html);
+        $this->assertMatchesRegularExpression('/value="White"[^>]*checked="checked"/', $html);
+        $this->assertDoesNotMatchRegularExpression('/value="Blue"[^>]*checked="checked"/', $html);
+    }
+
     public function testValidate()
     {
         $checkbox = new CheckboxSet('my_checkbox', [

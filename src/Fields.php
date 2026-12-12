@@ -74,7 +74,7 @@ class Fields
         }
 
         $type         = $field['type'];
-        $value        = isset($field['value']) ? (string)$field['value'] : null;
+        $value        = (isset($field['value']) && is_scalar($field['value'])) ? (string)$field['value'] : null;
         $values       = $field['values'] ?? [];
         $label        = $field['label'] ?? null;
         $indent       = $field['indent'] ?? null;

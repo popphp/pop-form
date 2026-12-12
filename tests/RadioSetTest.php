@@ -115,6 +115,22 @@ class RadioSetTest extends TestCase
         $this->assertStringContainsString('disabled="disabled"', $radio->render());
     }
 
+    public function testSetValueChecksMatchingRadio()
+    {
+        $radio = new RadioSet('my_radio', [
+            'Red' => 'Red', 'White' => 'White', 'Blue' => 'Blue'
+        ]);
+        $radio->setValue('White');
+        $html = $radio->render();
+        $this->assertDoesNotMatchRegularExpression('/value="Red"[^>]*checked="checked"/', $html);
+        $this->assertMatchesRegularExpression('/value="White"[^>]*checked="checked"/', $html);
+
+        $radio->setValue('Blue');
+        $html = $radio->render();
+        $this->assertDoesNotMatchRegularExpression('/value="White"[^>]*checked="checked"/', $html);
+        $this->assertMatchesRegularExpression('/value="Blue"[^>]*checked="checked"/', $html);
+    }
+
     public function testConstructorWithPerOptionAttributes()
     {
         $radio = new RadioSet('my_radio', [

@@ -130,7 +130,7 @@ class CheckboxSet extends AbstractInputSet
             $childNodes = $this->getFieldsetChildNodes();
             foreach ($childNodes as $child) {
                 if ($child instanceof Input\Checkbox) {
-                    if (in_array($child->getValue(), $this->checked)) {
+                    if (in_array($child->getAttribute('value'), $this->checked)) {
                         $child->check();
                     } else {
                         $child->uncheck();

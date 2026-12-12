@@ -130,7 +130,7 @@ class RadioSet extends AbstractInputSet
         if (($this->checked !== null) && ($this->hasChildren())) {
             foreach ($childNodes as $child) {
                 if ($child instanceof Input\Radio) {
-                    if ($child->getValue() == $this->checked) {
+                    if ($child->getAttribute('value') == $this->checked) {
                         $child->check();
                     } else {
                         $child->uncheck();

@@ -70,6 +70,19 @@ class Checkbox extends Element\Input
     }
 
     /**
+     * Get the value of the form element
+     *
+     * Returns the value only when the checkbox is checked, as an unchecked checkbox submits nothing.
+     * Use getAttribute('value') for the configured value regardless of checked state.
+     *
+     * @return ?string
+     */
+    public function getValue(): ?string
+    {
+        return ($this->isChecked()) ? $this->getAttribute('value') : null;
+    }
+
+    /**
      * Set the checkbox to checked
      *
      * @return Checkbox

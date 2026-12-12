@@ -246,6 +246,37 @@ class FormTest extends TestCase
         $this->assertEquals(3, count($form->toArray()));
     }
 
+    public function testToArrayReportsCheckboxAndRadioCheckedState()
+    {
+        $form = Form::createFromConfig([
+            'agree' => [
+                'type'  => 'checkbox',
+                'value' => '1'
+            ],
+            'pick' => [
+                'type'  => 'radio',
+                'value' => 'a'
+            ]
+        ]);
+
+        $form->setFieldValues([]);
+        $this->assertNull($form->toArray()['agree']);
+        $this->assertNull($form->toArray()['pick']);
+
+        $form->setFieldValues(['agree' => '0', 'pick' => 'zzz']);
+        $this->assertNull($form->toArray()['agree']);
+        $this->assertNull($form->toArray()['pick']);
+
+        $form->setFieldValues(['agree' => '1', 'pick' => 'a']);
+        $this->assertEquals('1', $form->toArray()['agree']);
+        $this->assertEquals('a', $form->toArray()['pick']);
+        $this->assertStringContainsString('value="1" checked="checked"', $form->render());
+
+        $form->setFieldValues([]);
+        $this->assertStringContainsString('value="1"', $form->render());
+        $this->assertStringNotContainsString('checked="checked"', $form->render());
+    }
+
     public function testToArrayWithExcludeAndFilterOptions()
     {
         $form = Form::createFromConfig([

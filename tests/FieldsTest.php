@@ -117,6 +117,34 @@ class FieldsTest extends TestCase
         $this->assertTrue($radio->isChecked());
     }
 
+    public function testCreateWithNonScalarValueDoesNotWarn()
+    {
+        $warnings = [];
+        set_error_handler(function (int $errno, string $errstr) use (&$warnings) {
+            $warnings[] = $errstr;
+            return true;
+        });
+
+        try {
+            $checkboxSet = Fields::create('colors', [
+                'type'    => 'checkbox-set',
+                'values'  => ['Red' => 'Red', 'White' => 'White', 'Blue' => 'Blue'],
+                'checked' => ['White'],
+                'value'   => ['Red']
+            ]);
+            $text = Fields::create('username', [
+                'type'  => 'text',
+                'value' => ['admin']
+            ]);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertEquals([], $warnings);
+        $this->assertEquals(['White'], $checkboxSet->getValue());
+        $this->assertNull($text->getValue());
+    }
+
     public function testCreateWithPrependAppendDisabledReadonly()
     {
         $field = Fields::create('amount', [
